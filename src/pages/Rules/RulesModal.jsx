@@ -15,34 +15,50 @@ const RulesModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-gray-900 bg-opacity-80 flex justify-center items-center z-50">
+    <div className="fixed inset-0 rules-backdrop flex justify-center items-center z-50">
+      {/* Floating stars, shooting stars and soft galaxies */}
+      <div className="rules-stars">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div className="rules-shooting-stars">
+        <span></span>
+        <span></span>
+      </div>
+      <div className="rules-galaxies"></div>
       <motion.div
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0, opacity: 0 }}
         transition={{ duration: 0.5, type: "spring" }}
-        className="bg-gray-800 border-4 border-pink-500 p-8 rounded-lg shadow-lg max-w-xl text-center"
+        className="rules-modal"
       >
-        <h2 className="text-pink-500 font-pixel text-2xl mb-4 glow">
+        <h2 className="rules-title font-pixel text-2xl mb-4 glow">
           Game Rules
         </h2>
-        <ul className="text-blue-300 text-1xl space-y-4 font-vt323">
+        <ul className="rules-list text-1xl space-y-4 font-vt323">
           {rulesData.map((rule, index) => (
             <motion.li
               key={index}
               initial={{ x: -100, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               transition={{ delay: index * 0.2, duration: 0.5 }}
-              className="flex items-start space-x-2 text-start"
+              className="rules-item flex items-start space-x-2 text-start"
             >
-              <span className="font-bold text-pink-500">{index + 1}.</span>
-              <span>{rule}</span>
+              <span className="rules-index font-bold">{index + 1}.</span>
+              <span className="rules-text">{rule}</span>
             </motion.li>
           ))}
         </ul>
         <motion.button
           onClick={onClose}
-          className="mt-4 bg-pink-900 text-gray-900 font-pixel px-4 py-2 rounded-lg hover:bg-pink-600 glow"
+          className="rules-close-btn mt-4 font-pixel px-4 py-2 rounded-lg glow"
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
         >
